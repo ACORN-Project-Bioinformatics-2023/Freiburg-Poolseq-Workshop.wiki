@@ -69,4 +69,3 @@ Dockerfiles always start with the "FROM" command which specifies our operating s
 ```
 FROM 
 ```
-
