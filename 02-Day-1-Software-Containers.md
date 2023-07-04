@@ -58,3 +58,15 @@ Use the "nano" text editor to edit "Dockerfile"
 ```
 nano Dockerfile
 ```
+
+
+Navigate to [https://github.com/lczech/grenedalf](https://github.com/lczech/grenedalf)
+Find out how to install the "grenedalf" package
+Hint: We are looking for instruction related to Ubuntu Linux
+
+Now let's write the recipe!
+Dockerfiles always start with the "FROM" command which specifies our operating system
+```
+FROM 
+```
+
