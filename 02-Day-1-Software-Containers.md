@@ -32,3 +32,29 @@ singularity run hello-world.sif
 
 Output
 > RaawwWWWWWRRRR!! Avocado!
+
+
+## Build our first container
+_ATTN: Unfortunately we cannot use BOKU's server to build container, as this requires administrative
+ access_
+
+Go to your home directory
+```
+cd
+```
+
+Create a new directory named "container_demo" and get inside it
+```
+mkdir -p container_demo
+cd container_demo
+```
+
+Create a new file called “Dockerfile”
+```
+touch Dockerfile
+```
+
+Use the "nano" text editor to edit "Dockerfile"
+```
+nano Dockerfile
+```
