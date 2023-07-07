@@ -1,6 +1,9 @@
 # Building reproducible software environments for Bioinformatic analyses
 
 ## Run our first container
+Sometimes all it takes to run your desired software on the server is to find an already
+created container from public databases. We will demonstrate a quick example of that.
+
 1. Log in BOKU server
 2. Run the following commands
 
