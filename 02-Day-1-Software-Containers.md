@@ -1,5 +1,11 @@
 # Building reproducible software environments for Bioinformatic analyses
 
+> __Objectives__
+>
+>*Understand how to download software containers available from public repositories.
+>*Understand how to install a program on a server without admin access via software containers.
+>*Understand how to use ACORN's Pool-Seq pipeline dedicated container
+
 ## Run our first container
 Sometimes all it takes to run your desired software on the server is to find an already created container from public databases. The [GATK](https://gatk.broadinstitute.org/hc/en-us) program suite and [SMC++](https://github.com/popgenmethods/smcpp) are two software packages that are distributed as ready to run containers. 
 
