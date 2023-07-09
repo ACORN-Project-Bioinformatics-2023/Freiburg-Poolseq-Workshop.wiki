@@ -156,6 +156,9 @@ docker build container_demo
 
 
 # How to use ACORN's container (poolseq_tools)
+
+![container_build_workflow](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/d7c383b7-cff8-4ffd-9d0c-5f16ed69b074)
+
 poolseq_tools is hosted on the online repository Dockerhub at [https://hub.docker.com/r/nikostourvas/poolseq_tools](https://hub.docker.com/r/nikostourvas/poolseq_tools)
 
 Currently, version 0.1.17 is the latest. Use it at BOKU's server by typing:
@@ -176,3 +179,24 @@ For example you can use [TREEMIX](https://bitbucket.org/nygcresearch/treemix/wik
 ```
 treemix
 ```
+
+>TreeMix v. 1.13
+$Revision: 231 $
+
+>Options:
+-h display this help
+-i [file name] input file
+-o [stem] output stem (will be [stem].treeout.gz, [stem].cov.gz, [stem].modelcov.gz)
+-k [int] number of SNPs per block for estimation of covariance matrix (1)
+-global Do a round of global rearrangements after adding all populations
+-tf [file name] Read the tree topology from a file, rather than estimating it
+-m [int] number of migration edges to add (0)
+-root [string] comma-delimited list of populations to set on one side of the root (for migration)
+-g [vertices file name] [edges file name] read the graph from a previous TreeMix run
+-se Calculate standard errors of migration weights (computationally expensive)
+-micro microsatellite data
+-bootstrap Perform a single bootstrap replicate
+-cor_mig [file] list of known migration events to include (also use -climb)
+-noss Turn off sample size correction
+-seed [int] Set the seed for random number generation
+-n_warn [int] Display first N warnings
