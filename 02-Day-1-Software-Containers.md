@@ -163,7 +163,7 @@ docker build container_demo
 
 # How to use ACORN's container (poolseq_tools)
 
-![container_build_workflow](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/d7c383b7-cff8-4ffd-9d0c-5f16ed69b074)
+![container_build_workflow2](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/70a0ffee-4358-4d62-975f-354b7111e6cd)
 
 poolseq_tools is hosted on the online repository Dockerhub at [https://hub.docker.com/r/nikostourvas/poolseq_tools](https://hub.docker.com/r/nikostourvas/poolseq_tools)
 
