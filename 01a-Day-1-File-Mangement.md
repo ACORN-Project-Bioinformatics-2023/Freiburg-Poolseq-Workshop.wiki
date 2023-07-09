@@ -30,7 +30,8 @@ Contains:
 ## Managing Files before executing the pipeline
 The successful execution of the scripts that ingest FASTQ files produce VCF files is dependent on having the correct file structure which is displayed below. 
 
-![file_structure](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/33cc9609-b801-4c63-9db0-47b7955b931a)
+![file_structure](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1697ec16-f6bb-4104-bb62-d2ed74072e2b)
+
 
 # Version Control with **git**
 
@@ -47,6 +48,13 @@ Using git, a person can
 * share
 
 all the changes they make to a text file (script/document etc).
+
+
+***
+
+The following is copied from software carpentry
+
+Version control systems start with a base version of the document and then record changes you make each step of the way. You can think of it as a recording of your progress: you can rewind to start at the base document and play back each change you made, eventually arriving at your more recent version.
 
 ## Git is not Github !
 * git is a tool for file version control
