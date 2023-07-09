@@ -7,6 +7,8 @@ Start the software container by typing:
 singularity shell --bind /home/geneticsShare/ngs_training:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
 ```
 
+>Singularity\>
+
 Paste the following in your terminal:
 ```
 # Check FASTQ file integrity
