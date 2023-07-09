@@ -42,14 +42,71 @@ This is a quick summary of some of git's most useful features. It is based on th
 >* Understand how to stay in sync with changes made in ACORN's Pool-Seq pipeline scripts.
 
 Using git, a person can 
-* record and
-* document 
+* record  
+* document   
+* share
 
 all the changes they make to a text file (script/document etc).
 
+## Git is not Github !
+* git is a tool for file version control
+* Github.com and similar sites simply provide a server for us to host our code (and more) on the internet.
+* Other websites that provide similar functionality are [gitlab.com](gitlab.com) and [bitbucket.com](bitbucket.com) 
+
+## How to run ACORN's Pool-Seq pipeline based on the code available on github
+1. Make a local copy of the code
+
+Navigate to the online repository [https://github.com/nikostourvas/acorn_poolseq_pipeline](https://github.com/nikostourvas/acorn_poolseq_pipeline).
+
+Click on the green "Code" button and copy the URL
+
+2. Log in BOKU's server
+3. Create a new folder named "ngs_training" (it can be named as you like!)
+```
+mkdir ngs_training
+```
+
+4. Then enter this new folder
+```
+cd ngs_training
+```
+
+5. Download a copy of the code
+```
+git clone https://github.com/nikostourvas/acorn_poolseq_pipeline.git
+```
+
+That's it!
+
+In the future you might wonder if any new changes were incorporated to the code hosted on Github. You can quickly check for updates to the code by entering the acorn_poolseq_pipeline folder and typing:
+```
+git status
+```
+
+In case of no changes you will see:
+> On branch singularity  
+>Your branch is up to date with 'origin/singularity'.
+> 
+>nothing to commit, working tree clean
+
+Otherwise, you can receive updates by typing:
+```
+git pull
+```
+
+## Dealing with temporary local changes
+Sometimes, we would like to make a change in the scripts, for example change the number of CPU cores for an analysis. The next time that we will try to receive updates by running `git pull`, git will complain about this inconsistency. 
+
+To allow git to download the updates we need to undo our own changes. For example, if we made a change to script_a.sh, then we should type:
+```
+git checkout script_a.sh
+```
+
+Afterwards, `git pull` will run without errors.
+
+
 Some advanced text editors such as VS Code come with git pre- installed and allow you to use it via a point-and-click interface. 
 
-![vscode-git](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1ebd2465-1b58-4015-bc76-2de8eec48bff)
 
 
 > __As Software carpentry sums it up__
