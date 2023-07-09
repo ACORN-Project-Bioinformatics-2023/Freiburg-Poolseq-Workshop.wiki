@@ -43,8 +43,8 @@ Output
 
 
 ## Build our first container
-_ATTN: Unfortunately we cannot use BOKU's server to build container, as this requires administrative
- access_
+___ATTN: Unfortunately we cannot use BOKU's server to build containers, as this requires administrative
+ access___
 
 Go to your home directory
 ```
