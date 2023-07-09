@@ -8,4 +8,3 @@ The way to organize project files was inspired by [Marwick et al. 2018](https://
 
 # Version Control with **git**
 
-Note to Lars: Here I will give a very brief introduction to git. You can add your stuff below!
