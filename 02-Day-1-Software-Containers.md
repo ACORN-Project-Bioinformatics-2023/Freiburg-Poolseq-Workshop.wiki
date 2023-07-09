@@ -78,7 +78,14 @@ FROM rocker/tidyverse:4.3.0
 We will create a working directory and let docker know that this is the place we want to download files.
 It's a good time to mention that any line starting with '#' acts as a comment.
 ```
-# Create directory for population genetics software on linux and use it as working dir
+# Create directory for population genetics software on linux and use it as working directory
 RUN mkdir /home/rstudio/software
 WORKDIR /home/rstudio/software
+```
+
+We will also add a couple of option that are needed by Ubuntu in order to install software without errors. This is because we install software from a script.
+```
+# Prevent error messages from debconf about non-interactive frontend
+ARG TERM=linux
+ARG DEBIAN_FRONTEND=noninteractive
 ```
