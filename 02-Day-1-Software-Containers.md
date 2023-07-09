@@ -68,7 +68,17 @@ Find out how to install the "grenedalf" package
 Hint: We are looking for instruction related to Ubuntu Linux  
 
 Now let's write the recipe!  
-Dockerfiles always start with the "FROM" command which specifies our operating system
+Dockerfiles always start with the "FROM" command which specifies our operating system.
+We are going to use the rocker/tidyverse container from [https://rocker-project.org/](https://rocker-project.org/).
+It is based on Ubuntu Linux 22.04 and comes with R and tidyverse packages already installed.
 ```
-FROM 
+FROM rocker/tidyverse:4.3.0
+```
+
+We will create a working directory and let docker know that this is the place we want to download files.
+It's a good time to mention that any line starting with '#' acts as a comment.
+```
+# Create directory for population genetics software on linux and use it as working dir
+RUN mkdir /home/rstudio/software
+WORKDIR /home/rstudio/software
 ```
