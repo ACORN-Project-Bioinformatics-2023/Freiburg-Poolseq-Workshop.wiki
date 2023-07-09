@@ -59,6 +59,7 @@ all the changes they make to a text file (script/document etc).
 Navigate to the online repository [https://github.com/nikostourvas/acorn_poolseq_pipeline](https://github.com/nikostourvas/acorn_poolseq_pipeline).
 
 Click on the green "Code" button and copy the URL
+![github_clone](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/5193e3f1-95e4-4403-977c-022ff183df4f)
 
 2. Log in BOKU's server
 3. Create a new folder named "ngs_training" (it can be named as you like!)
@@ -104,8 +105,6 @@ git checkout script_a.sh
 
 Afterwards, `git pull` will run without errors.
 
-
-Some advanced text editors such as VS Code come with git pre- installed and allow you to use it via a point-and-click interface. 
 
 
 
