@@ -179,6 +179,21 @@ Expected output
 
 >Singularity\>
 
+Alternatively, if the singularity container is already present in "/home/geneticsShare/container_images/poolseq_tools_0.1.x.sif", you can simply type (change version number if necessary):
+```
+singularity shell /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
+```
+
+Using the above command you will have access to all files in your personal folder on the server. If you also want to have access to the geneticsShare folder while running the container the you should specify it in the command as follows:
+```
+singularity shell --bind /home/geneticsShare:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
+```
+
+You will be able to navigate to geneticsShare folder by typing:
+```
+cd /mnt
+```
+
 You can continue working from terminal as before, but now you will have access to all the software installed in the container. 
 
 For example you can use [TREEMIX](https://bitbucket.org/nygcresearch/treemix/wiki/Home) by typing:
