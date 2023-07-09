@@ -153,3 +153,26 @@ cd ..
 # Build container
 docker build container_demo
 ```
+
+
+# How to use ACORN's container (poolseq_tools)
+poolseq_tools is hosted on the online repository Dockerhub at [https://hub.docker.com/r/nikostourvas/poolseq_tools](https://hub.docker.com/r/nikostourvas/poolseq_tools)
+
+Currently, version 0.1.17 is the latest. Use it at BOKU's server by typing:
+```
+singularity build poolseq_tools.sif docker://docker://nikostourvas/poolseq_tools:0.1.17
+```
+
+```
+singularity shell poolseq_tools.sif
+```
+Expected output
+
+>Singularity\>
+
+You can continue working from terminal as before, but now you will have access to all the software installed in the container. 
+
+For example you can use [TREEMIX](https://bitbucket.org/nygcresearch/treemix/wiki/Home) by typing:
+```
+treemix
+```
