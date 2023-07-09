@@ -33,3 +33,25 @@ The successful execution of the scripts that ingest FASTQ files produce VCF file
 ![file_structure](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/33cc9609-b801-4c63-9db0-47b7955b931a)
 
 # Version Control with **git**
+
+This is a quick summary of some of git's most useful features. It is based on the excellent guide provided by [software carpentry](https://swcarpentry.github.io/git-novice/).
+
+> __Objectives__
+> 
+>* Understand the benefits of an automated version control system.
+>* Understand how to stay in sync with changes made in ACORN's Pool-Seq pipeline scripts.
+
+Using git, a person can 
+* record and
+* document 
+
+all the changes they make to a text file (script/document etc).
+
+Some advanced text editors such as VS Code come with git pre- installed and allow you to use it via a point-and-click interface. 
+
+![vscode-git](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1ebd2465-1b58-4015-bc76-2de8eec48bff)
+
+
+> __As Software carpentry sums it up__
+> * Version control is like an unlimited ‘undo’.
+> * Version control also allows many people to work in parallel.
