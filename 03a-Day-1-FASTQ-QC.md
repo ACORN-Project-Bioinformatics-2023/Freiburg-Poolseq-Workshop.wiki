@@ -8,14 +8,14 @@
 Navigate to "acorn_poolseq_pipeline" folder.
 
 Start the software container by typing:
-```
+```bash
 singularity shell --bind /home/geneticsShare/ngs_training:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
 ```
 
 >Singularity\>
 
 Paste the following in your terminal:
-```
+```bash
 # Check FASTQ file integrity
 # Generate a hash for each file
 md5sum /mnt/data/untrimmed_fastq/*.fastq.gz >  /mnt/data/untrimmed_fastq/hashList.txt
@@ -26,7 +26,7 @@ The MD5 hash functions as a compact digital fingerprint of a file. As with all s
 md5sum is used to verify the integrity of files, as virtually any change to a file will cause its MD5 hash to change. Most commonly, md5sum is used to verify that a file has not changed as a result of a faulty file transfer, a disk error or non-malicious meddling. 
 
 Now let's have a look at our produced file:
-```
+```bash
 cat /mnt/data/untrimmed_fastq/hashList.txt
 ```
 
@@ -42,13 +42,13 @@ We can compare the alphanumeric values (hashes) we received for each file betwee
 
 # fastqc - Quality control for raw sequences
 
-```
+```bash
 # You can change number of cores per job by accessing fastqc.sh script.
 bash fastqc.sh untrimmed_fastq /mnt/data
 ```
 
 fastqc.sh script (provided for reference, no action needed)
-```
+```bash
 #!/bin/bash
 
 # Variables
@@ -68,7 +68,7 @@ FastQC produces a separate report for each analyzed sample.
 When analyzing multiple samples, the number of reports to look through can become overwhelming quite fast.
 To mitigate this, we will run MultiQC which aggregates the results from all FastQC reports.
 
-```
+```bash
 # Create a unified report with MultiQC
 multiqc ../results -o ../results
 ```
@@ -154,7 +154,7 @@ After observing the raw FASTQ file quality statistics, it is time to trim them i
 
 Here we also introduce one cool feature! Server platforms usually offer a high number of available CPU cores. Hence, it is worth trying to split our work among multiple cores. In the following example we will trim our FASTQ files with the software Trimmomatic. Our trick will be that each sample will be analyzed in parallel utilizing the available CPU cores.
 
-```
+```bash
 # make list of samples to allow for parallel analysis of multiple samples
 for i in /mnt/data/untrimmed_fastq/*_R1_001.fastq.gz
 do
@@ -170,7 +170,7 @@ parallel --verbose -j 2 \
 ```
 
 trimmomatic script (for reference - no action necessary)
-```
+```bash
 #!/bin/bash
 
 # create output directory
@@ -198,7 +198,7 @@ After observing the raw FASTQ file quality statistics, it is time to trim them i
 
 Here we also introduce one cool feature! Server platforms usually offer a high number of available CPU cores. Hence, it is worth trying to split our work among multiple cores. In the following example we will trim our FASTQ files with the software Trimmomatic. Our trick will be that each sample will be analyzed in parallel utilizing the available CPU cores.
 
-```
+```bash
 # make list of samples to allow for parallel analysis of multiple samples
 for i in /mnt/data/untrimmed_fastq/*_R1_001.fastq.gz
 do
@@ -214,7 +214,7 @@ parallel --verbose -j 2 \
 ```
 
 trimmomatic script (for reference - no action necessary)
-```
+```bash
 #!/bin/bash
 
 # create output directory
@@ -258,7 +258,7 @@ from Trimmomatic help
 ___Trimming occurs in the order which the steps are specified on the command line. It is recommended in most cases that adapter clipping, if required, is done as early as possible.___
 
 Finally let's run fastqc again to assess our trimmed files
-```
+```bash
 # fastqc again - Quality control for trimmed sequences
 # You can change number of cores per job by accessing fastqc.sh script.
 bash fastqc.sh trimmed_fastq ../results &&
