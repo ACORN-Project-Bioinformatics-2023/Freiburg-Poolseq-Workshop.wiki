@@ -57,3 +57,8 @@ fastqc -t 32 -o ../results/fastqc_$1/ $2/$1/*fastq.gz
 ```
 
 ## Understanding FASTQ file QC results
+
+The y-axis on the graph shows the quality scores. The higher the score, the better the base call. The background of the graph divides the y axis into very good quality calls (green), calls of reasonable quality (orange), and calls of poor quality (red). The quality of calls on most platforms will degrade as the run progresses, so it is common to see base calls falling into the orange area towards the end of a read.
+
+![fastqc_quality_hist](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1e9875a1-770d-4253-b0fc-27774c93207f)
+
