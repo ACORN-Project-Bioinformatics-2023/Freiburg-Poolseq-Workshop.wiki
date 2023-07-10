@@ -203,7 +203,7 @@ Here we also introduce one cool feature! Server platforms usually offer a high n
 for i in /mnt/data/untrimmed_fastq/*_R1_001.fastq.gz
 do
 	echo $(basename ${i%_R*})
-done > /mnt/data/inds &&
+done > /mnt/data/inds
 
 # Trimmomatic - filter out bad reads or bad parts of a read
 # You can change number of cores per job by accessing trimmomatic_parallel.sh script.
@@ -264,7 +264,7 @@ Finally let's run fastqc again to assess our trimmed files
 bash fastqc.sh trimmed_fastq ../results &&
 
 # Create a unified report with MultiQC
-multiqc ../results -o ../results &&
+multiqc ../results -o ../results
 ```
 
 For a discussion of optimal trimming strategies, see [MacManes, 2014](http://journal.frontiersin.org/Journal/10.3389/fgene.2014.00013/abstract)
