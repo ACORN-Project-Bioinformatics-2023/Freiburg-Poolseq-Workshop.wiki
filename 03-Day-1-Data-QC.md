@@ -144,3 +144,67 @@ The plot shows a cumulative percentage count of the proportion of your library w
 Status for each FastQC section showing whether results seem entirely normal (green), slightly abnormal (orange) or very unusual (red).
 ![status_check](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/ab30b818-306d-44b9-8767-82ae119d5edd)
 
+## Trimming FASTQ files
+After observing the raw FASTQ file quality statistics, it is time to trim them in order to improve the quality of downstream analyses.
+
+Here we also introduce one cool feature! Server platforms usually offer a high number of available CPU cores. Hence, it is worth trying to split our work among multiple cores. In the following example we will trim our FASTQ files with the software Trimmomatic. Our trick will be that each sample will be analyzed in parallel utilizing the available CPU cores.
+
+```
+# make list of samples to allow for parallel analysis of multiple samples
+for i in /mnt/data/untrimmed_fastq/*_R1_001.fastq.gz
+do
+	echo $(basename ${i%_R*})
+done > /mnt/data/inds &&
+
+# Trimmomatic - filter out bad reads or bad parts of a read
+# You can change number of cores per job by accessing trimmomatic_parallel.sh script.
+# For example you can set trimmomatic to use 4 cores. 
+# ATTN: So if you ask parallel to run 2 jobs concurrently, you need 2 x 4 = 8 cores.
+parallel --verbose -j 2 \
+	'bash trimmomatic_parallel.sh {}' :::: /mnt/data/inds &&
+```
+
+trimmomatic script (for reference - no action necessary)
+```
+#!/bin/bash
+
+# create output directory
+mkdir -p ../results/trimmed_fastq
+
+# variables
+IND=$1
+UNTRIMMED=/mnt/data/untrimmed_fastq/
+TRIMMED=../results/trimmed_fastq/
+ADAPTER=/mnt/data/adapters/TruSeq3-PE-2.fa
+
+java -jar /usr/share/java/trimmomatic-0.39.jar PE \
+	${UNTRIMMED}${IND}_R1_001.fastq.gz ${UNTRIMMED}${IND}_R2_001.fastq.gz \
+        ${TRIMMED}${IND}_1.trim.fastq.gz ${TRIMMED}${IND}_1un.trim.fastq.gz \
+        ${TRIMMED}${IND}_2.trim.fastq.gz ${TRIMMED}${IND}_2un.trim.fastq.gz \
+        ILLUMINACLIP:${ADAPTER}:2:40:15 \
+        SLIDINGWINDOW:4:20 \
+        MINLEN:25 \ 
+	-threads 16 \
+        2> ${TRIMMED}trim_out.log
+```
+
+### Trimmomatic options
+from Trimmomatic help
+
+* ILLUMINACLIP:\<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
+
+    * fastaWithAdaptersEtc: specifies the path to a fasta file containing all the adapters, PCR sequences etc. The naming of the various sequences within this file determines how they are used. See below.
+    * seedMismatches: specifies the maximum mismatch count which will still allow a full match to be performed
+    * palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
+    * simpleClipThreshold: specifies how accurate the match between any adapter etc. sequence must be against a read.
+
+
+```
+# fastqc again - Quality control for trimmed sequences
+# You can change number of cores per job by accessing fastqc.sh script.
+bash fastqc.sh trimmed_fastq ../results &&
+
+# Create a unified report with MultiQC
+multiqc ../results -o ../results &&
+
+```
