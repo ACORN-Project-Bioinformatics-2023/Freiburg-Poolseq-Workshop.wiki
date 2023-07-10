@@ -125,4 +125,8 @@ In a properly diverse library most sequences should fall into the far left of th
 
 ![Sequence Duplication Levels](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/3f8131f4-feba-470a-94b0-3eb85b7b8277)
 
+### Overrepresented sequences
+A normal high-throughput library will contain a diverse set of sequences, with no individual sequence making up a tiny fraction of the whole. Finding that a single sequence is very overrepresented in the set either means that it is highly biologically significant, or indicates that the library is contaminated, or not as diverse as you expected.
 
+FastQC lists all of the sequences which make up more than 0.1% of the total. 
+_Caveat_:To conserve memory only sequences which appear in the first 100,000 sequences are tracked to the end of the file. It is therefore possible that a sequence which is overrepresented but doesn't appear at the start of the file for some reason could be missed by this module.
