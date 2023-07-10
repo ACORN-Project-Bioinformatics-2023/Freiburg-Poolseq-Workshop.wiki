@@ -140,3 +140,7 @@ The plot shows a cumulative percentage count of the proportion of your library w
 
 ![adapter_content](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/aa6d69d4-96e1-4269-8d6b-c8381dcd22bb)
 
+### Status Checks
+Status for each FastQC section showing whether results seem entirely normal (green), slightly abnormal (orange) or very unusual (red).
+![status_check](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/ab30b818-306d-44b9-8767-82ae119d5edd)
+
