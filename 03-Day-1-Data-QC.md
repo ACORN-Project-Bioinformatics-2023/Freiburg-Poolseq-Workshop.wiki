@@ -16,6 +16,22 @@ Paste the following in your terminal:
 md5sum /mnt/data/untrimmed_fastq/*.fastq.gz >  /mnt/data/untrimmed_fastq/hashList.txt
 ```
 
+The MD5 hash functions as a compact digital fingerprint of a file. As with all such hashing algorithms, there is theoretically an unlimited number of files that will have any given MD5 hash. However, it is very unlikely that any two non-identical files in the real world will have the same MD5 hash.
+
+md5sum is used to verify the integrity of files, as virtually any change to a file will cause its MD5 hash to change. Most commonly, md5sum is used to verify that a file has not changed as a result of a faulty file transfer, a disk error or non-malicious meddling. 
+
+Now let's have a look at our produced file
+```
+cat /mnt/data/untrimmed_fastq/hashList.txt
+```
+
+> 7b3697d8377f17b3e57d7a3c64652add  /mnt/data/untrimmed_fastq/54977_ID1593_8-209-Tube_S1_L001_R1_001.fastq.gz
+> 543bfc72a8d6a3d70e2bac81c21b4c0c  /mnt/data/untrimmed_fastq/54977_ID1593_8-209-Tube_S1_L001_R2_001.fastq.gz
+> 6d8d188d6a1ca518915634aa8828720e  /mnt/data/untrimmed_fastq/54978_ID1593_9-220-Tube_S1_L001_R1_001.fastq.gz
+> c55e0da6890bc70fdc1edca0a46da926  /mnt/data/untrimmed_fastq/54978_ID1593_9-220-Tube_S1_L001_R2_001.fastq.gz
+
+
+
 # fastqc - Quality control for raw sequences
 ```
 # You can change number of cores per job by accessing fastqc.sh script.
