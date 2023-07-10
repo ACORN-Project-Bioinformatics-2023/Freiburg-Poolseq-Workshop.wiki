@@ -130,3 +130,13 @@ A normal high-throughput library will contain a diverse set of sequences, with n
 
 FastQC lists all of the sequences which make up more than 0.1% of the total. 
 _Caveat_:To conserve memory only sequences which appear in the first 100,000 sequences are tracked to the end of the file. It is therefore possible that a sequence which is overrepresented but doesn't appear at the start of the file for some reason could be missed by this module.
+
+### Adapter Content
+Note that only samples with ≥ 0.1% adapter contamination are shown.
+
+There may be several lines per sample, as one is shown for each adapter detected in the file.
+
+The plot shows a cumulative percentage count of the proportion of your library which has seen each of the adapter sequences at each position. Once a sequence has been seen in a read it is counted as being present right through to the end of the read so the percentages you see will only increase as the read length goes on.
+
+![adapter_content](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/aa6d69d4-96e1-4269-8d6b-c8381dcd22bb)
+
