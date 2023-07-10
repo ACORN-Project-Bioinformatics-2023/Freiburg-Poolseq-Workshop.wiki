@@ -156,4 +156,16 @@ FILTER_THRESHOLD=$2 #Intercept the value for the filtering threshold and assign 
 
 You might be tempted to simply call upon `$1` in your script anytime you want to refer to the input VCF. This can become very difficult to read, however. What is this `$1` refering to? By assigning it to a clearly named variable first, we can avoid this confusion. 
 
+## Data handling
+
+We just finished discussing how a well-written script handles input. That leaves intermediate files and outputs. A script can't just dump files wherever it pleases. Outputs are important, so it's best to have them in a convenient place right away. It's perfectly fine to define an output directory directly in the script. Especially when you don't expect to run the script often. Another option is to create the output directory in the script itself, based on the filepath to your input data. Anything goes, as long as it is **traceable**. Under no circumstance should a script just place files in the directory it happens to be run in. The naming of your output should also be standardised and should be defined in the script itself. Don't accept a script that simply outputs `output.vcf` and then expects you to manually change the name afterwards to clarify what output it is. Preferably, modify the name of the input file within your script. 
+
+That leaves intermediate files. Ideally, a script does not produce any intermediate output. Of course, if you can perform meaningful sanity or QC checks on intermediate files, you can output them. In most cases however, intermediate files are simply 'there'. You can prevent some intermediate files by piping output of one programme directly to another as input using `|`. Sometimes this is not practical (for instance when combining multiple vcf files) and it can lead to some tough-to-read code. A better option is to make use of temporary directories. Most virtual machines will have such a directory. In our case you can call on it through `/tmp`. It is periodically cleared (not while scripts are running), which means you don't have to worry about leaving stray files around. You can simply place files in the `/tmp` directory and call upon them like you would with any other directory. 
+
+```
+vcftools --gzvcf Some_Vcf_That_You_Feel_Like_Processing --remove-indels --out /tmp/Some_Vcf_Without_Indels.vcf
+
+bcftools query -l /tmp/Some_Vcf_Without_Indels.vcf > my_outdirectory/outputfile.vcf #Look at how terrible that output name is!
+```
+
 
