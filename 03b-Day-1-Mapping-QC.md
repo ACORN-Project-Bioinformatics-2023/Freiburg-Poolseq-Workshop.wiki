@@ -2,14 +2,14 @@
 > * Understand the basics of mapping to a reference genome  
 > * Understand how to assess mapping quality
 
-```
+```bash
 # Map reads to reference genome
 # You can change number of cores per job by accessing mapping.sh script.
 bwa index /mnt/data/reference/Qrob_PM1N.fa &&
 samtools faidx /mnt/data/reference/Qrob_PM1N.fa
 ```
 
-```
+```bash
 parallel --verbose -j 2 \
 	'bash mapping.sh {}' :::: /mnt/data/inds &&
 
@@ -19,7 +19,7 @@ parallel --verbose -j 2 \
 
 
 Mapping script (for reference)
-```
+```bash
 #!/bin/bash
 
 # create output directory
@@ -52,7 +52,7 @@ samtools flagstat ${OUTPUT}.fixmate.sort.bam > ${OUTPUT}.sort.flagstat
 ```
 
 BAM cleaning script (for reference)
-```
+```bash
 #!/bin/bash
 
 # declare variables
@@ -82,7 +82,7 @@ rm ${OUTPUT}.sort.Q20.bam
 ```
 
 
-```
+```bash
 # make list of all chromosomes & scaffolds for next step
 grep 'Qrob' /mnt/data/reference/Qrob_PM1N.fa | \
  cut -c2- > /mnt/data/regions && 
