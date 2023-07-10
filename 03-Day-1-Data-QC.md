@@ -55,3 +55,5 @@ mkdir -p ../results/fastqc_$1
 # edit number of cores used with the "-t" option
 fastqc -t 32 -o ../results/fastqc_$1/ $2/$1/*fastq.gz
 ```
+
+## Understanding FASTQ file QC results
