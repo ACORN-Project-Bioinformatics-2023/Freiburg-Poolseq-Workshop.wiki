@@ -1,4 +1,5 @@
 > __Objectives__  
+> * Learn how to check file integrity
 > * Visualize read quality  
 > * Improve/Salvage samples with Quality filters and trimmed reads
 
