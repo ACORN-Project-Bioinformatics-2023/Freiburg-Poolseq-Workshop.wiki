@@ -210,7 +210,7 @@ done > /mnt/data/inds &&
 # For example you can set trimmomatic to use 4 cores. 
 # ATTN: So if you ask parallel to run 2 jobs concurrently, you need 2 x 4 = 8 cores.
 parallel --verbose -j 2 \
-	'bash trimmomatic_parallel.sh {}' :::: /mnt/data/inds &&
+	'bash trimmomatic_parallel.sh {}' :::: /mnt/data/inds
 ```
 
 trimmomatic script (for reference - no action necessary)
