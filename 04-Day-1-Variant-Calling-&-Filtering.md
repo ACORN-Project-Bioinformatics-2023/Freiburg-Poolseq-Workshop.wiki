@@ -1,4 +1,4 @@
-```
+```bash
 # Variant calling
 parallel --verbose -j 20 \
 	'bash variant_calling_parallel.sh {}' :::: /mnt/data/regions &&
