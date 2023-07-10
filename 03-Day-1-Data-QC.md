@@ -1,6 +1,10 @@
+> __Objectives__  
+> * Visualize read quality  
+> * Improve/Salvage samples with Quality filters and trimmed reads
+
 # Check file integrity
 
-Navigate to acorn_poolseq_pipeline folder. It should have the expected [file structure](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/wiki/01a-Day-1-File-Mangement).
+Navigate to "acorn_poolseq_pipeline" folder.
 
 Start the software container by typing:
 ```
