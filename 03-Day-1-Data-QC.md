@@ -36,12 +36,13 @@ cat /mnt/data/untrimmed_fastq/hashList.txt
 We can compare the alphanumeric values (hashes) we received for each file between different machines to ensure file integrity. 
 
 # fastqc - Quality control for raw sequences
+
 ```
 # You can change number of cores per job by accessing fastqc.sh script.
 bash fastqc.sh untrimmed_fastq /mnt/data
 ```
 
-fastqc.sh script
+fastqc.sh script (provided for reference, no action needed)
 ```
 #!/bin/bash
 
@@ -57,6 +58,15 @@ fastqc -t 32 -o ../results/fastqc_$1/ $2/$1/*fastq.gz
 ```
 
 ## Understanding FASTQ file QC results
+
+FastQC produces a separate report for each analyzed sample. 
+When analyzing multiple samples, the number of reports to look through can become overwhelming quite fast.
+To mitigate this, we will run MultiQC which aggregates the results from all FastQC reports.
+
+```
+# Create a unified report with MultiQC
+multiqc ../results -o ../results
+```
 
 The y-axis on the graph shows the quality scores. The higher the score, the better the base call. The background of the graph divides the y axis into very good quality calls (green), calls of reasonable quality (orange), and calls of poor quality (red). The quality of calls on most platforms will degrade as the run progresses, so it is common to see base calls falling into the orange area towards the end of a read.
 
