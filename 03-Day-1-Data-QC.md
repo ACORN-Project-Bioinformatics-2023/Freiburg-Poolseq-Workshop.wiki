@@ -104,4 +104,12 @@ If a sequencer is unable to make a base call with sufficient confidence then it 
 It's not unusual to see a very low proportion of Ns appearing in a sequence, especially nearer the end of a sequence. However, if this proportion rises above a few percent it suggests that the analysis pipeline was unable to interpret the data well enough to make valid base calls.
 ![Per Base N Content](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/35c02cf3-b28e-4313-bcf2-a8d5e48173a5)
 
+### Sequence Length Distribution
+Some high throughput sequencers generate sequence fragments of uniform length, but others can contain reads of wildly varying lengths. Even within uniform length libraries some pipelines will trim sequences to remove poor quality base calls from the end.
 
+This module generates a graph showing the distribution of fragment sizes in the file which was analysed.
+In many cases this will produce a simple graph showing a peak only at one size, but for variable length FastQ files this will show the relative amounts of each different size of sequence fragment.
+Warning
+
+This module will raise a warning if all sequences are not the same length.
+![Sequence Length Distribution](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/0334ff21-7c6c-4b94-8138-008c77ca4be8)
