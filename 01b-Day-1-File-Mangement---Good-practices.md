@@ -1,6 +1,6 @@
 # Basic discussion
 
-In this page we will run through the basic expectations for scripts, and set some standards for the scripts that will be created for this work package. This is not a fully-fledged tutorial on how to write a script. Instead, see it as a list of requirements, tips, and tricks. The aim is to make sure that everyone who writes scripts can make sure they are legible and user-friendly, and those that haven't written the scripts in question can still easily use and understand them.
+In this page we will run through the basic expectations for scripts, and set some standards for the scripts that will be created for this work package. This is not a fully-fledged tutorial on how to write a script. Instead, see it as a list of requirements, tips, and tricks. The aim is to make sure that everyone who writes scripts can make sure they are legible and user-friendly, and those that haven't written the scripts in question can still easily use and understand them. A text file that outlines these 'best practices' and gives more in-depth information on how to implement them in your own scripting will be made available on the relevant drives soon after the ACORN WP3 workshop. 
 
 ## What makes a bash script 'good'?
 
@@ -40,7 +40,7 @@ They should not need manual tweeking before they can be used in the next data pr
 
 ## Human-readable scripts
 
-We need the computer to understand very well what we want from it. This means the script needs to be legible for the computer. At the same time, anyone looking at the script should be able to follow along how the input is handled **within** the script. Scripts can be entirely self-explanatory when you provide enough documentation. Always add more comments than you think are necessary. The file should in practice contain two 'stories'. One for the computer to follow, and one for the user to follow.
+When writing a script, our goal is to make sure the computer understands **exactly** what we want from it. Using correct syntax in the correct order makes your script legible to a computer. At the same time, anyone looking at the script should be able to follow along. A user should be able to understand exactly how the input is handled, purely based on the information **within** the script. The script file should in practice contain two 'stories'. One for the computer to follow, and one for the user to follow. What is clear to a computer is not always clear to a user, so make use of comments and make use of them lots. Scripts can be entirely self-explanatory, as long as you provide enough documentation, so always add more comments than you think are necessary.
 
 ### Header lines
 
@@ -66,12 +66,12 @@ Here is a good way to start a script. All that you see here is directed at the u
 Breaking it down, here is the information that we should include in any ACORN scripts:
 * Who is responsible for the script? `#Lars Littmann`
 * When was it started? `#26.06.2023`
-* What is the purpose of the script? `#Comparing allele frequencies...`
+* What is the purpose of the script, summed up in a few (1-4) sentences? `#Comparing allele frequencies...` 
 * What inputs does it take? In what format? `#INPUTS:`
 
 ### Commenting
 
-From that same script, here is an example of how I would add documentation. I give a brief description of what each line does. Tomorrow we will have a closer look at the script this has come from.
+From that same script, here is an example of how I would add documentation to lines containing code. I give a brief description of what each line is there for. Tomorrow we will have a closer look at the script this has come from.
 
 ```
 OUTDIR=$(dirname ${POOL_VCF})/Outputs_Analysis_X #Output files are placed in a subdirectory of my input file's location (POOL_VCF being my input file). 
@@ -80,7 +80,7 @@ mkdir -p ${OUTDIR} #Makes sure that the output directory is created. -p checks w
 
 ###Defining variables
 
-So far, all of the measures for legibility have been constrained to `#comment lines`. Another very important thing we can do to keep our code legible is to call variables. If your code refers to the same variable, files, directory names, etc. etc. multiple times, it is worthwhile to assign them to a variable. This is done quite simply:
+So far, all of the measures for legibility have been constrained to `#comment lines`. Another very important thing we can do to keep our code legible is to call variables. If your code refers to the same numeric values, files, directory names, etc. etc. multiple times, it is worthwhile to assign them to a variable. This is done quite simply:
 ```
 MY_VARIABLE=path/to/some/file.txt
 ```
@@ -90,13 +90,70 @@ MY_FILTER_THRESHOLD=17.6
 ```
 Note that it's not necessary to write your variable as all caps. It's a habit I got into and I find that it helps spot my variables when I display my script in the terminal.
 
-When you wish to call upon a variable simply use the following syntax:
+When you wish to call upon a variable simply use the ${} syntax. Here is an example:
 
 ```
 bcftools view ${MY_VARIABLE}
 ```
 Of course, make sure that your variable name is a little more descriptive than `MY_VARIABLE`. 
 
+If you like, you can quickly create a file in your terminal using `nano` and pasting the following script. Make sure you save your file with a '.sh' extension at the end!
+
+```
+#!/bin/bash
+
+EXAMPLE_TO_PRINT="I hope no-one ever takes this fantastic THE MUPPETS mug away from me" #assign a random string to a variable.
+ANOTHER_EXAMPLE=42 #Assign a numeric value to a different variable
+
+echo ${EXAMPLE_TO_PRINT} #Make the variable containing a string appear on the user's screen
+echo ${ANOTHER_EXAMPLE} #Make the variable containing a numeric value appear on the user's screen
+```
+
+now simply run this script in the command line using `bash (YOUR_FILENAME)`.
+
 ## Limiting the amount of editing
 
-Simple rule: if the user needs to open and edit the '.sh' file whenever they want to run it, it's a poorly written script (it's really a pet peeve of mine). 
+'If it ain't broke don't fix it' is definitely a wise mantra for shared scripts. If you wish to simply inspect a script to get some information about its function or the type of input you need to prepare, please use a text **viewer**, like `less`, and not a text **editor**, such as `nano`. This decreases the chance of small, accidental deletions that can cause a script to malfunction.
+
+But wait! This tutorial is about **writing** scripts, not **viewing** them! In the first place, it's important to make editing easy by highlighting areas of your code that may need to be adjusted later with `#comments`, clear `${VARIABLE_NAMES}` and whitespace. 
+
+```
+Some=random/code
+Some more($(random)) code -I Had-to-come-up-with
+
+
+VARIABLE_I_MIGHT_CHANGE=68 #Change this variable if needed
+
+
+More_Funny=Jokes/ThatLookLike.code
+````
+
+It is important to limit the number of reasons for a person to open up and edit your script. Luckily there is a way to influence the most important variables in your script from the command line. This can be done by defining and passing on arguments. This functionality allows you to assign a value, file path, string, directory path, etc. etc. to a variable within your script directly from the command line. No need to open and edit the script. 
+
+The command line syntax for running a bash script becomes:
+```
+bash My_Script.sh ARGUMENT_1 ARGUMENT_2 ...
+```
+Note: create as many arguments as you like, but this can become tedious later on.
+
+Now, every time a user runs a script, they need to specify the arguments. But what happens to these arguments?
+
+Let's say we have two arguments that we would like to intercept from the command line. 
+* The first one is a path to an input file: `my_data/vcfs/nonsense.vcf`
+* The second one is a threshold for filtering: `42`
+
+In the command line this looks like
+```
+bash my_script.sh my_data/vcfs/nonsense.vcf 42
+```
+
+Within the script, we intercept the arguments using the `$1` `$2` syntax. When the script encounters `$1`, it looks for the first argument in the command line. When it encounters `$2`, it looks for the second argument and so on. In the script this would look a little something like this:
+
+```
+INPUT_VCF=$1 #Intercept the location of the input .vcf file from the command line and assign it to a variable
+FILTER_THRESHOLD=$2 #Intercept the value for the filtering threshold and assign it to a variable.
+```
+
+You might be tempted to simply call upon `$1` in your script anytime you want to refer to the input VCF. This can become very difficult to read, however. What is this `$1` refering to? By assigning it to a clearly named variable first, we can avoid this confusion. 
+
+
