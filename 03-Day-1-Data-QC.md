@@ -20,17 +20,20 @@ The MD5 hash functions as a compact digital fingerprint of a file. As with all s
 
 md5sum is used to verify the integrity of files, as virtually any change to a file will cause its MD5 hash to change. Most commonly, md5sum is used to verify that a file has not changed as a result of a faulty file transfer, a disk error or non-malicious meddling. 
 
-Now let's have a look at our produced file
+Now let's have a look at our produced file:
 ```
 cat /mnt/data/untrimmed_fastq/hashList.txt
 ```
 
 > 7b3697d8377f17b3e57d7a3c64652add  /mnt/data/untrimmed_fastq/54977_ID1593_8-209-Tube_S1_L001_R1_001.fastq.gz
+
 > 543bfc72a8d6a3d70e2bac81c21b4c0c  /mnt/data/untrimmed_fastq/54977_ID1593_8-209-Tube_S1_L001_R2_001.fastq.gz
+
 > 6d8d188d6a1ca518915634aa8828720e  /mnt/data/untrimmed_fastq/54978_ID1593_9-220-Tube_S1_L001_R1_001.fastq.gz
+
 > c55e0da6890bc70fdc1edca0a46da926  /mnt/data/untrimmed_fastq/54978_ID1593_9-220-Tube_S1_L001_R2_001.fastq.gz
 
-
+We can compare the alphanumeric values (hashes) we received for each file between different machines to ensure file integrity. 
 
 # fastqc - Quality control for raw sequences
 ```
