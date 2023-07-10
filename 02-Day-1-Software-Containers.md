@@ -19,18 +19,18 @@ We will demonstrate a quick example of that.
 2. Run the following commands
 
 Go to your home directory
-```
+```bash
 cd
 ```
 
 Create a new directory and get inside it
-```
+```bash
 mkdir -p test
 cd test
 ```
 
 Download our first container
-```
+```bash
 singularity pull hello-world.sif shub://vsoch/hello-world
 ```
 
@@ -40,7 +40,7 @@ Expected Output
 
 
 Run it
-```
+```bash
 singularity run hello-world.sif
 ```
 
@@ -53,23 +53,23 @@ ___ATTN: Unfortunately we cannot use BOKU's server to build containers, as this 
  access___
 
 Go to your home directory
-```
+```bash
 cd
 ```
 
 Create a new directory named "container_demo" and get inside it
-```
+```bash
 mkdir -p container_demo
 cd container_demo
 ```
 
 Create a new file called “Dockerfile”
-```
+```bash
 touch Dockerfile
 ```
 
 Use the "nano" text editor to edit "Dockerfile"
-```
+```bash
 nano Dockerfile
 ```
 
@@ -91,14 +91,14 @@ FROM rocker/tidyverse:4.3.0
 Any linux command can be used inside our script by inputting the docker command "RUN" before it.
 
 It's a good time to mention that any line starting with '#' acts as a comment.
-```
+```bash
 # Create directory for population genetics software on linux and use it as working directory
 RUN mkdir /home/rstudio/software
 WORKDIR /home/rstudio/software
 ```
 
 3. We will also add a couple of option that are needed by Ubuntu in order to install software without errors. This is because we install software from a script.
-```
+```bash
 # Prevent error messages from debconf about non-interactive frontend
 ARG TERM=linux
 ARG DEBIAN_FRONTEND=noninteractive
@@ -108,12 +108,12 @@ ARG DEBIAN_FRONTEND=noninteractive
 Thankfully the developers provide instructions for our operating system!
 
 So we add their suggested commands without forgetting to add the docker command "RUN" as prefix
-```
+```bash
 # Install dependecies
 RUN apt-get install build-essential cmake autoconf automake zlib1g-dev libbz2-dev liblzma-dev libtinfo5
 ```
 
-```
+```bash
 # Install grenedalf
 RUN git clone --recursive https://github.com/lczech/grenedalf.git
 RUN cd grenedalf
@@ -129,7 +129,7 @@ RUN mv /home/rstudio/software/grenedalf/bin/grenedalf /usr/bin/grenedalf
 
 
 Our final Dockerfile should look like this:
-```
+```bash
 FROM rocker/tidyverse:4.3.0
 
 # Create directory for population genetics software on linux and use it as working directory
@@ -152,7 +152,7 @@ RUN mv /home/rstudio/software/grenedalf/bin/grenedalf /usr/bin/grenedalf
 ```
 
 6. Save the file by following nano's instructions on the screen. We will now build the container by typing:
-```
+```bash
 # Navigate outside of the current folder
 cd ..
 
@@ -168,11 +168,11 @@ docker build container_demo
 poolseq_tools is hosted on the online repository Dockerhub at [https://hub.docker.com/r/nikostourvas/poolseq_tools](https://hub.docker.com/r/nikostourvas/poolseq_tools)
 
 Currently, version 0.1.17 is the latest. Use it at BOKU's server by typing:
-```
+```bash
 singularity build poolseq_tools.sif docker://docker://nikostourvas/poolseq_tools:0.1.17
 ```
 
-```
+```bash
 singularity shell poolseq_tools.sif
 ```
 Expected output
@@ -180,7 +180,7 @@ Expected output
 >Singularity\>
 
 Alternatively, if the singularity container is already present in "/home/geneticsShare/container_images/poolseq_tools_0.1.x.sif", you can simply type (change version number if necessary):
-```
+```bash
 singularity shell --bind /home/geneticsShare:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
 ```
 
@@ -188,14 +188,14 @@ The "--bind" option allows us to have access to the geneticsShare folder and is 
 
 You will be able to navigate to geneticsShare folder by typing:
 
-```
+```bash
 cd /mnt
 ```
 
 You can continue working from terminal as before, but now you will have access to all the software installed in the container. 
 
 For example you can use [TREEMIX](https://bitbucket.org/nygcresearch/treemix/wiki/Home) by typing:
-```
+```bash
 treemix
 ```
 
