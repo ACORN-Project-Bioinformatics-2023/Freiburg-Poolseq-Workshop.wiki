@@ -173,7 +173,7 @@ singularity build poolseq_tools.sif docker://docker://nikostourvas/poolseq_tools
 ```
 
 ```
-singularity shell --bind /home:/mnt poolseq_tools.sif
+singularity shell poolseq_tools.sif
 ```
 Expected output
 
