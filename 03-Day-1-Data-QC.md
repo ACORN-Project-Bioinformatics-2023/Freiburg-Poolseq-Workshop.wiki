@@ -72,3 +72,20 @@ The y-axis on the graph shows the quality scores. The higher the score, the bett
 
 ![fastqc_quality_hist](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1e9875a1-770d-4253-b0fc-27774c93207f)
 
+###  Per Sequence Quality Scores
+
+The per sequence quality score report allows you to see if a subset of your sequences have universally low quality values. It is often the case that a subset of sequences will have universally poor quality, however these should represent only a small percentage of the total sequences.
+![Per Sequence Quality Scores](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/79222f0a-93ad-480c-afe9-f05bd43525c3)
+
+### Per Base Sequence Content 
+
+To enable multiple samples to be shown in a single plot, the base composition data is shown as a heatmap. The colours represent the balance between the four bases: an even distribution should give an even muddy brown colour. Hover over the plot to see the percentage of the four bases under the cursor.
+
+Per Base Sequence Content plots out the proportion of each base position in a file for which each of the four normal DNA bases has been called.
+
+In a random library you would expect that there would be little to no difference between the different bases of a sequence run, so the lines in this plot should run parallel with each other. The relative amount of each base should reflect the overall amount of these bases in your genome, but in any case they should not be hugely imbalanced from each other.
+
+It's worth noting that some types of library will always produce biased sequence composition, normally at the start of the read. Libraries produced by priming using random hexamers (including nearly all RNA-Seq libraries) and those which were fragmented using transposases inherit an intrinsic bias in the positions at which reads start. This bias does not concern an absolute sequence, but instead provides enrichement of a number of different K-mers at the 5' end of the reads. Whilst this is a true technical bias, it isn't something which can be corrected by trimming and in most cases doesn't seem to adversely affect the downstream analysis.
+![Per Base Sequence Content _Heatmap](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/2e6537b2-f7bc-44ba-b7ae-6f8c463f9c72)
+![Per Base Sequence Content ](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/3eee8bf5-3086-4192-b466-b2798ed7297a)
+
