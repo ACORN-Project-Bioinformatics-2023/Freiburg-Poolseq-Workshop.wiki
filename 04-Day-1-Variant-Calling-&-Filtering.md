@@ -11,5 +11,5 @@ bash vcf_merge.sh &&
 bash snp_indel_rm.sh &&
 
 # Filter out multi-allelic SNPs
-bash vcf_biallelic.sh &&
+bash vcf_biallelic.sh
 ```
