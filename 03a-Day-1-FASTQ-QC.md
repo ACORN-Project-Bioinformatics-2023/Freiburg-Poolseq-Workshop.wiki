@@ -269,7 +269,7 @@ multiqc ../results -o ../results &&
 
 For a discussion of optimal trimming strategies, see [MacManes, 2014](http://journal.frontiersin.org/Journal/10.3389/fgene.2014.00013/abstract)
 
-> _Extra activity_
+> ***Extra activity*** 
 > Check line 5 of running trimmomatic. What is '&&' used for? 
 
 > '&&' ensures that the next script will run only if the previous one finished successfully
