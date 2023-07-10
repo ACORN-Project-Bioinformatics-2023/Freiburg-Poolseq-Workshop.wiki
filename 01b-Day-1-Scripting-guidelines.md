@@ -20,7 +20,8 @@ In this page we will run through the basic expectations for scripts, and set som
 ## Functional scripts
 
 Did you think I forgot about the cliffhanger in my bullet-point list? 
-Why is correct functioning not trivial? Unless you have superhuman levels of reading comprehension and scripting knowledge, you will not be able to quickly inspect someone else's code and know whether it is completed, let alone functioning. It's incredibly important that you only place completed, functioning, tested scripts in the script directory. Drafts are best kept in separate directories and/or need to be **very** clearly marked as drafts. 
+Why is correct functioning not trivial?
+Unless you have superhuman levels of reading comprehension and scripting knowledge, you will not be able to quickly inspect someone else's code and know whether it is completed, let alone functioning. It's incredibly important that you only place completed, functioning, tested scripts in the script directory. Drafts are best kept in separate directories and/or need to be **very** clearly marked as drafts. 
 
 Further quick mentions regarding fuctionality of scripts:
 * Make sure you include the shebang statement at the top of your script `#!/bin/bash`
