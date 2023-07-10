@@ -89,3 +89,11 @@ It's worth noting that some types of library will always produce biased sequence
 ![Per Base Sequence Content _Heatmap](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/2e6537b2-f7bc-44ba-b7ae-6f8c463f9c72)
 ![Per Base Sequence Content ](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/3eee8bf5-3086-4192-b466-b2798ed7297a)
 
+### Per Base Sequence Content 
+This module measures the GC content across the whole length of each sequence in a file and compares it to a modelled normal distribution of GC content.
+
+In a normal random library you would expect to see a roughly normal distribution of GC content where the central peak corresponds to the overall GC content of the underlying genome. Since we don't know the the GC content of the genome the modal GC content is calculated from the observed data and used to build a reference distribution.
+
+An unusually shaped distribution could indicate a contaminated library or some other kinds of biased subset. A normal distribution which is shifted indicates some systematic bias which is independent of base position. If there is a systematic bias which creates a shifted normal distribution then this won't be flagged as an error by the module since it doesn't know what your genome's GC content should be.
+
+![Per Sequence GC Content](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/61941e69-d0fe-4841-9ced-29bd2fd05b3a)
