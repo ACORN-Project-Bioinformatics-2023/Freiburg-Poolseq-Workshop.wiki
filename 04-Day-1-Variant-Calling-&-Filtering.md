@@ -13,3 +13,10 @@ bash snp_indel_rm.sh &&
 # Filter out multi-allelic SNPs
 bash vcf_biallelic.sh
 ```
+
+
+Run MultiQC one last time to prepare a final report
+```bash
+# Create a unified final report with MultiQC
+multiqc --force ../results -o ../results
+```
