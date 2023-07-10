@@ -6,13 +6,13 @@
 # Map reads to reference genome
 # You can change number of cores per job by accessing mapping.sh script.
 bwa index /mnt/data/reference/Qrob_PM1N.fa &&
-samtools faidx /mnt/data/reference/Qrob_PM1N.fa &&
+samtools faidx /mnt/data/reference/Qrob_PM1N.fa
 ```
 
 ```
 parallel --verbose -j 2 \
-	'bash mapping.sh {}' :::: /mnt/data/inds &&
+	'bash mapping.sh {}' :::: /mnt/data/inds
 
 parallel --verbose -j 2 \
-	'bash bam_cleaning.sh {}' :::: /mnt/data/inds &&
+	'bash bam_cleaning.sh {}' :::: /mnt/data/inds
 ```
