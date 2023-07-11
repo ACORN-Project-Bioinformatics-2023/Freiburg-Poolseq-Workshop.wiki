@@ -203,6 +203,6 @@ bcftools query -l /tmp/Some_Vcf_Without_Indels.vcf > my_outdirectory/outputfile.
 ```
 
 
-##What about the wants?
+## What about the wants?
 
 We will hopefully cover some of that tomorrow.
