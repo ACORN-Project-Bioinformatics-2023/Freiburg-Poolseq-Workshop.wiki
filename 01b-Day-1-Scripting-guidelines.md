@@ -104,7 +104,7 @@ If you like, you can quickly create a file in your terminal using `nano` and pas
 ```
 #!/bin/bash
 
-EXAMPLE_TO_PRINT="I hope no-one ever takes this fantastic THE MUPPETS mug away from me" #assign a random string to a variable.
+EXAMPLE_TO_PRINT="I hope no-one ever takes this fantastic 'THE MUPPETS' mug away from me" #assign a random string to a variable.
 ANOTHER_EXAMPLE=42 #Assign a numeric value to a different variable
 
 echo ${EXAMPLE_TO_PRINT} #Make the variable containing a string appear on the user's screen
@@ -112,6 +112,38 @@ echo ${ANOTHER_EXAMPLE} #Make the variable containing a numeric value appear on 
 ```
 
 now simply run this script in the command line using `bash (YOUR_FILENAME)`.
+
+### White space and line breaks
+
+Consecutive lines of code can have a similar purpose. It's useful to divide your script up with white space whenever you move on to a different 'task' that your script needs to perform. The example above already does this; the lines in which I specify variables (`EXAMPLE_TO_PRINT= ...`) is seperated from the lines in which I print information (`echo ...`). If lines do not have a similar purpose, seperate them visually. 
+
+One last tool to increase the legibility of your scripts is to add line breaks. When you call upon a tool, often all inputs, outputs, and options are specified on one line. This can get pretty difficult to read. 
+
+```
+grenedalf fst --window-type sliding --window-sliding-width 1000 --method unbiased-nei --pool-sizes $OUTPUT/pool_sizes --filter-sample-min-count 8 --filter-sample-max-coverage 5000 --filter-sample-min-coverage 50 --filter-total-only-biallelic-snps --sync-path $OUTPUT/sync.sync --out-dir $OUTPUT --log-file $OUTPUT/grenedalf_fst_log.txt --allow-file-overwriting
+```
+
+Horrible, right?
+
+Now try this:
+```
+grenedalf fst \
+    --window-type sliding \
+    --window-sliding-width 1000 \
+    --method unbiased-nei \
+    --pool-sizes $OUTPUT/pool_sizes \
+    --filter-sample-min-count 8 \
+    --filter-sample-max-coverage 5000 \
+    --filter-sample-min-coverage 50 \
+    --filter-total-only-biallelic-snps \
+    --sync-path $OUTPUT/sync.sync \
+    --out-dir $OUTPUT \
+    --log-file $OUTPUT/grenedalf_fst_log.txt \
+    --allow-file-overwriting
+```
+
+This is all possible thanks to the backslash `\`. The backslash tells the script to keep reading on the next line as if there was no whitespace. The fact that your script coninues on the next line is purely visual. This is much easier to edit. 
+
 
 ## Limiting the amount of editing
 
