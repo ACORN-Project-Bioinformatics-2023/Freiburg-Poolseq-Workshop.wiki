@@ -7,6 +7,7 @@ Three tools are commonly used in the literature:
 * **poolfstat**: works with sync files or VCFs. Reads the whole input into memory, which is prohibitive for large datasets.
 * **NPSTAT**: works with pileup format as input.
 
+From grenedalf's preprint:
 ![grenedalf](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/a4b50690-0300-41e2-892f-cc6e482677c6)
 
 ```bash
