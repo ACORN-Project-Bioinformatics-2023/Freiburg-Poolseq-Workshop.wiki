@@ -1,3 +1,7 @@
+# Call Variants
+
+Here we will use again the trick we learnt in the previous tutorial on how to split our work into multiple CPU cores. Specifically we will call variants in each chromosome (and scaffold) in parallel.
+
 ```bash
 # make list of all chromosomes & scaffolds for next step
 grep 'Qrob' /mnt/data/reference/Qrob_PM1N.fa | \
@@ -6,6 +10,35 @@ grep 'Qrob' /mnt/data/reference/Qrob_PM1N.fa | \
 # Variant calling
 parallel --verbose -j 20 \
 	'bash variant_calling_parallel.sh {}' :::: /mnt/data/regions
+```
+
+Let's have a look at our variant calling script
+```bash
+#!/bin/bash
+
+# create output directory
+mkdir -p ../results/VCF
+
+# declare variables
+DATA=../results/align
+RESULTS=../results/VCF
+REF=/mnt/data/reference/Qrob_PM1N.fa
+REGION=$1
+	
+samtools mpileup -B -q 1 -r $REGION -f $REF $DATA/*.sort.Q20.markdup.bam \
+    > $RESULTS/$REGION.mpileup
+
+java -jar /usr/share/java/varscan.jar mpileup2snp $RESULTS/$REGION.mpileup \
+	--vcf-sample-list inds \
+	--min-coverage 8 --min-var-freq 0.0055 --p-value 0.05 \
+	--output-vcf 1 > $RESULTS/$REGION.varScan.snp.vcf
+
+java -jar /usr/share/java/varscan.jar mpileup2indel $RESULTS/$REGION.mpileup \
+	--vcf-sample-list inds \
+	--min-coverage 8 --min-var-freq 0.0055 --p-value 0.1 \
+	--output-vcf 1 > $RESULTS/$REGION.varScan.indel.vcf
+
+rm $RESULTS/$REGION.mpileup
 ```
 
 ```bash
