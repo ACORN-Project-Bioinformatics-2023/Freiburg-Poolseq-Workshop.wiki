@@ -10,7 +10,8 @@ Three tools are commonly used in the literature:
 From grenedalf's preprint:
 ![grenedalf](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/a4b50690-0300-41e2-892f-cc6e482677c6)
 
-Furthermore grenedalf introduces unbiased estimators for Tajima's D and F[ST]
+Furthermore grenedalf introduces unbiased estimators for Tajima's D and FST. In their preprint, grenedalf's developers showcase biases in the estimators used in POPOOLATION2 for both statistics.
+
 ```bash
 #!/bin/bash
 
