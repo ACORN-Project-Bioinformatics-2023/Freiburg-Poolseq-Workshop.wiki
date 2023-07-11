@@ -1,4 +1,14 @@
 ```bash
+# make list of all chromosomes & scaffolds for next step
+grep 'Qrob' /mnt/data/reference/Qrob_PM1N.fa | \
+ cut -c2- > /mnt/data/regions && 
+
+# Variant calling
+parallel --verbose -j 20 \
+	'bash variant_calling_parallel.sh {}' :::: /mnt/data/regions
+```
+
+```bash
 # Variant calling
 parallel --verbose -j 20 \
 	'bash variant_calling_parallel.sh {}' :::: /mnt/data/regions &&
