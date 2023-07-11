@@ -12,7 +12,7 @@ parallel --verbose -j 20 \
 	'bash variant_calling_parallel.sh {}' :::: /mnt/data/regions
 ```
 
-Let's have a look at our variant calling script
+Let's have a look at our variant calling script which uses [VarScan](https://github.com/dkoboldt/varscan).
 ```bash
 #!/bin/bash
 
