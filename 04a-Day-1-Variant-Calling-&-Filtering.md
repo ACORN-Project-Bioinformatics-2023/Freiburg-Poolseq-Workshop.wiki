@@ -13,6 +13,9 @@ parallel --verbose -j 20 \
 ```
 
 Let's have a look at our variant calling script which uses [VarScan](https://github.com/dkoboldt/varscan).
+
+Here we make an initial run to call SNPs and then a second less stringent run to call INDELS. When the script finishes we should have multiple VCF files (for each chromosome and scaffold) containing SNPs or INDELS.
+
 ```bash
 #!/bin/bash
 
@@ -40,6 +43,12 @@ java -jar /usr/share/java/varscan.jar mpileup2indel $RESULTS/$REGION.mpileup \
 
 rm $RESULTS/$REGION.mpileup
 ```
+
+# Variant aggregation and filtering
+
+Here we utilize three small scripts to aggregate variants and filter them. We could combine these three scripts into one larger script. However the tools used in each script require different levels of CPU resources, hence having them separate allows a more refined use of resources in HPC servers\*
+
+>\* Large HPC servers require the user to explicitly declare how many CPU cores and gigabytes of RAM they are going to use for their scripts. Declaring more resources than necessary might lead to 
 
 ```bash
 # Merge the multiple small VCF files that were produced in the previous step
