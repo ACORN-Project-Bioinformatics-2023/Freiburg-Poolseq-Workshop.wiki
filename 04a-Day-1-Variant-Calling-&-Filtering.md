@@ -139,9 +139,8 @@ bcftools stats --threads 32 --fasta-ref $REF $RESULTS/Qrob_total_filter2.snp.vcf
     > $RESULTS/bcftools_stats.txt
 ```
 
-Finally, we run MultiQC one more to gather statistic produced by the previous software packages.
+Finally, we run MultiQC one more to gather statistic produced by the previous software packages and prepare a final report.
 
-Run MultiQC one last time to prepare a final report
 ```bash
 # Create a unified final report with MultiQC
 multiqc --force ../results -o ../results
