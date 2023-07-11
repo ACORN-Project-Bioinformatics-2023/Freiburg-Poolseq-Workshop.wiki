@@ -1,3 +1,8 @@
+> **Objectives**
+> * Discuss what characteristics are desirable in a script
+> * Make agreements on how to format scripts within ACORN WP3
+> * Introduce some of the bash functions that help ensure a script is of sound quality
+
 # Basic discussion
 
 In this page we will run through the basic expectations for scripts, and set some standards for the scripts that will be created for this work package. This is not a fully-fledged tutorial on how to write a script. Instead, see it as a list of requirements, tips, and tricks. The aim is to make sure that everyone who writes scripts can make sure they are legible and user-friendly, and those that haven't written the scripts in question can still easily use and understand them. A text file that outlines these 'best practices' and gives more in-depth information on how to implement them in your own scripting will be made available on the relevant drives soon after the ACORN WP3 workshop. 
