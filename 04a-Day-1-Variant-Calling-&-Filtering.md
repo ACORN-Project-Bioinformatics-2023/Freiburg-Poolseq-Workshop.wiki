@@ -48,7 +48,7 @@ rm $RESULTS/$REGION.mpileup
 
 Here we utilize three small scripts to aggregate variants and filter them. We could combine these three scripts into one larger script. However the tools used in each script require different levels of CPU resources, hence having them separate allows a more refined use of resources in HPC servers\*
 
->\* Large HPC servers require the user to explicitly declare how many CPU cores and gigabytes of RAM they are going to use for their scripts. Declaring more resources than necessary might lead to 
+>\* Large HPC servers require the users to explicitly declare how many CPU cores and gigabytes of RAM they are going to use for their scripts. Declaring more resources than necessary might lead to unnecessary delays in script execution or exceeding quotas.
 
 ```bash
 # Merge the multiple small VCF files that were produced in the previous step
@@ -61,6 +61,49 @@ bash snp_indel_rm.sh &&
 # Filter out multi-allelic SNPs
 bash vcf_biallelic.sh
 ```
+
+Let's have a look at the scripts
+
+vcf_merge.sh
+```bash
+#!/bin/bash
+
+# declare variables
+RESULTS=../results/VCF
+SNPVCFS=$RESULTS/*snp.vcf
+INDELVCFS=$RESULTS/*indel.vcf
+
+# some scaffolds will have no snps/indels
+# delete vcf files originating from these scaffolds
+find $RESULTS -maxdepth 1 -type f -empty -print -delete
+
+# zip VCFs
+for SNPVCF in ${SNPVCFS[@]}
+do
+    bgzip -k $SNPVCF
+done
+
+for INDELVCF in ${INDELVCFS[@]}
+do
+    bgzip -k $INDELVCF
+done
+
+# Index VCFs
+for SNPVCF in ${SNPVCFS[@]}
+do
+    bcftools index --threads 32 ${SNPVCF}.gz
+done
+
+for INDELVCF in ${INDELVCFS[@]}
+do
+    bcftools index --threads 32 ${INDELVCF}.gz
+done
+
+# Merge VCFs
+bcftools concat --threads 32 $RESULTS/Qrob*.snp.vcf.gz -o $RESULTS/Qrob_total.snp.vcf
+bcftools concat --threads 32 $RESULTS/Qrob*.indel.vcf.gz -o $RESULTS/Qrob_total.indel.vcf
+```
+
 
 
 Run MultiQC one last time to prepare a final report
