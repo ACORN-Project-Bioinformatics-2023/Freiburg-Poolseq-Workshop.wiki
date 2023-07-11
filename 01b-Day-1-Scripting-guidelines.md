@@ -144,6 +144,8 @@ grenedalf fst \
 
 This is all possible thanks to the backslash `\`. The backslash tells the script to keep reading on the next line as if there was no whitespace. The fact that your script coninues on the next line is purely visual. This is much easier to edit. 
 
+![Slash explaining slash](https://mail.google.com/mail/u/0?ui=2&ik=c23d99993d&attid=0.1&permmsgid=msg-a:r6419446797936189003&th=18945553c22848c9&view=att&disp=safe&realattid=1894554e0d37041714f1)
+
 
 ## Limiting the amount of editing
 
