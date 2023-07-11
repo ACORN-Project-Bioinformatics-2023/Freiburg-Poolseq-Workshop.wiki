@@ -154,6 +154,9 @@ After observing the raw FASTQ file quality statistics, it is time to trim them i
 
 Here we also introduce one cool feature! Server platforms usually offer a high number of available CPU cores. Hence, it is worth trying to split our work among multiple cores. In the following example we will trim our FASTQ files with the software Trimmomatic. Our trick will be that each sample will be analyzed in parallel utilizing the available CPU cores.
 
+This is achieved via the use of [GNU parallel](https://www.gnu.org/software/parallel/).
+The `-j` option defines how many parallel tasks we want to do.
+
 ```bash
 # make list of samples to allow for parallel analysis of multiple samples
 for i in /mnt/data/untrimmed_fastq/*_R1_001.fastq.gz
