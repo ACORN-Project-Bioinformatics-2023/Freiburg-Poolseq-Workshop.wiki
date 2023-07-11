@@ -1,5 +1,17 @@
 # Calculate statistics with grenedalf
 
+We are goint to use grenedalf to estimate genetic diversity and differentiation statistics. Grenedalf is a new tool, with its [preprint](https://arxiv.org/abs/2306.11622) published in June 2023. It claims significant improvements in speed and resource use efficiency compared to the other commonly used tools which are described below. 
+
+Three tools are commonly used in the literature:
+* **POPOOLATION/POPOOLATION2**: works with (m)pileup files or sync files (pre-VCF production outputs). Does not offer whole-genome mode.
+* **poolfstat**: works with sync files or VCFs. Reads the whole input into memory, which is prohibitive for large datasets.
+* **NPSTAT**: works with pileup format as input.
+
+![grenedalf_1](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/03540006-d825-4ff4-b658-e7403391b8ea)
+
+![grenedalf_2](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/c843f5d6-3153-4492-91db-c34fe072efa9)
+
+
 ```bash
 #!/bin/bash
 
