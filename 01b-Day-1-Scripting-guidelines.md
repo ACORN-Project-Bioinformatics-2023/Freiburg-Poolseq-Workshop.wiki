@@ -48,7 +48,7 @@ When writing a script, our goal is to make sure the computer understands **exact
 
 Here is a good way to start a script. All that you see here is directed at the user, not the computer. 
 
-```
+```bash
 #!/bin/bash
 
 #Lars Littmann
@@ -75,7 +75,7 @@ Breaking it down, here is the information that we should include in any ACORN sc
 
 From that same script, here is an example of how I would add documentation to lines containing code. I give a brief description of what each line is there for. Tomorrow we will have a closer look at the script this has come from.
 
-```
+```bash
 OUTDIR=$(dirname ${POOL_VCF})/Outputs_Analysis_X #Output files are placed in a subdirectory of my input file's location (POOL_VCF being my input file). 
 mkdir -p ${OUTDIR} #Makes sure that the output directory is created. -p checks whether the directory already exists.
 ```
@@ -83,18 +83,18 @@ mkdir -p ${OUTDIR} #Makes sure that the output directory is created. -p checks w
 ###Defining variables
 
 So far, all of the measures for legibility have been constrained to `#comment lines`. Another very important thing we can do to keep our code legible is to call variables. If your code refers to the same numeric values, files, directory names, etc. etc. multiple times, it is worthwhile to assign them to a variable. This is done quite simply:
-```
+```bash
 MY_VARIABLE=path/to/some/file.txt
 ```
 Or perhaps as simply as:
-```
+```bash
 MY_FILTER_THRESHOLD=17.6
 ```
 Note that it's not necessary to write your variable as all caps. It's a habit I got into and I find that it helps spot my variables when I display my script in the terminal.
 
 When you wish to call upon a variable simply use the ${} syntax. Here is an example:
 
-```
+```bash
 bcftools view ${MY_VARIABLE}
 ```
 Of course, make sure that your variable name is a little more descriptive than `MY_VARIABLE`. 
