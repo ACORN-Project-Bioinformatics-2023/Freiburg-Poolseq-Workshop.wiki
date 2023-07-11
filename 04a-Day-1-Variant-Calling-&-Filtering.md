@@ -104,7 +104,42 @@ bcftools concat --threads 32 $RESULTS/Qrob*.snp.vcf.gz -o $RESULTS/Qrob_total.sn
 bcftools concat --threads 32 $RESULTS/Qrob*.indel.vcf.gz -o $RESULTS/Qrob_total.indel.vcf
 ```
 
+snp_indel_rm.sh
+```bash
+#!/bin/bash
 
+# declare variables
+RESULTS=../results/VCF
+REF=/mnt/data/reference/Qrob_PM1N.fa
+BAM_FILES=../results/align/*.sort.Q20.markdup.bam
+
+# Filter SNPs close to InDels
+java -jar /usr/share/java/varscan.jar filter $RESULTS/Qrob_total.snp.vcf \
+    --min-var-freq 0.0055 --p-value 0.05 --min-avg-qual 20 \
+    --min-coverage 50 --min-reads2 2 \
+    --indel-file $RESULTS/Qrob_total.indel.vcf \
+    --output-file $RESULTS/Qrob_total_filter.snp.vcf
+```
+
+
+vcf_biallelic.sh
+```bash
+#!/bin/bash
+
+# declare variables
+RESULTS=../results/VCF
+REF=/mnt/data/reference/Qrob_PM1N.fa
+
+# keep only biallelic SNPs
+bcftools view --threads 32 -m2 -M2 -v snps $RESULTS/Qrob_total_filter.snp.vcf \
+    -o $RESULTS/Qrob_total_filter2.snp.vcf
+
+# produce statistics
+bcftools stats --threads 32 --fasta-ref $REF $RESULTS/Qrob_total_filter2.snp.vcf \
+    > $RESULTS/bcftools_stats.txt
+```
+
+Finally, we run MultiQC one more to gather statistic produced by the previous software packages.
 
 Run MultiQC one last time to prepare a final report
 ```bash
