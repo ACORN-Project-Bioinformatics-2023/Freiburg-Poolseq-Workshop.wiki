@@ -141,6 +141,7 @@ bcftools stats --threads 32 --fasta-ref $REF $RESULTS/Qrob_total_filter2.snp.vcf
 
 Finally, we run MultiQC one more to gather statistic produced by the previous software packages and prepare a final report.
 
+The `--force` argument is used to force MultiQC to search for statistics in folder it has already checked in previous runs.
 ```bash
 # Create a unified final report with MultiQC
 multiqc --force ../results -o ../results
