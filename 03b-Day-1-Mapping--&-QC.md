@@ -88,3 +88,5 @@ rm ${OUTPUT}.sort.Q20.bam
 ```
 
 
+## Visual alignment check
+samtools view
