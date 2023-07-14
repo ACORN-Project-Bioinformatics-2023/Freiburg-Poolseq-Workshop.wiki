@@ -61,12 +61,12 @@ unique(pool209220@snp.info$Chromosome)
 
 Filter for coverage (not necessary)
 ```r
-filtered <- vcf2pooldata(vcf.file = "../results/VCF/Qrob_total_filter2.snp.vcf",
-     poolnames = c("209", "220"),
-       poolsizes = c(44, 47),
-     min.cov.per.pool = 45,
-     max.cov.per.pool = 450,
-     min.maf = 0.05)
+filtered <- vcf2pooldata(vcf.file ="../results/VCF/Qrob_total_filter2.snp.vcf",
+                         poolnames = c("209", "220"),
+                         poolsizes = c(44, 47),
+                         min.cov.per.pool = 45,
+                         max.cov.per.pool = 450,
+                         min.maf = 0.05)
 ```
 
 Extract allele frequencies
@@ -131,14 +131,20 @@ length(outliers)
 ```r
 plot(res, option = "qqplot")
 ```
+![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/570ebfb8-e4d5-49c2-a7a2-8114c5a6689c)
+
 
 ```r
 hist(res$pvalues, xlab = "p-values", main = NULL, breaks = 50, col = "orange")
 ```
+![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/77949ea7-22a9-4603-9fa9-27c80ada58e3)
+
 
 ```r
 plot(res, option = "stat.distribution")
 ```
+![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/d3317c77-461a-4a06-9f69-0c838f0c2bc0)
+
 
 Export outliers
 ```r
@@ -153,6 +159,7 @@ MAF filter works differently in poolfstat and pcadapt
 In poolfstat MAF filter is global (as if the data consisted of one pop only)
 PCAdapt MAF filter is applied per population (pool) basis
 ```r fig.width=10, fig.height= 5
+# ggplot2 code to produce plot
 pca_df <- as.data.frame(cbind(chrom, padj))
 colnames(pca_df) <- c("chr", "position", "ref", "alt", "pvalues")
 pca_df$chr <- gsub(pattern = "Qrob_Chr0", replacement = "", pca_df$chr)
@@ -160,10 +167,10 @@ pca_df$chr <- gsub(pattern = "Qrob_Chr", replacement = "", pca_df$chr)
 pca_df$chr <- as.factor(reorder(pca_df$chr, sort(as.integer(pca_df$chr))))
 str(pca_df)
 
-manh_p <- ggplot(data = pca_df, aes(x = position, 
-                                    y = -log10(pvalues),
-                                    color = reorder(chr,
-                                                    sort(as.numeric(chr))))) +
+manh_p <- ggplot(data = pca_df, 
+                 aes(x = position, 
+                     y = -log10(pvalues),
+                     color = reorder(chr,sort(as.numeric(chr))))) +
   facet_wrap(~chr, scales = "free_x", nrow=1, strip.position = "bottom") +
   geom_point(alpha = 1, size = 0.8) +
   geom_abline(intercept = -log10(sort(padj)[length(outliers)]), 
@@ -182,15 +189,20 @@ manh_p +
       panel.grid.minor = element_line(linetype = "blank"),
       plot.background = element_rect(fill = "white", color = "white"))
 
+# save plot
 ggsave(filename = "Qrob_pcadapt-p-values-by-chr.pdf",
        path = "../results/figs", dpi=300,
        width = 10, height = 5)
 ```
+![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/1a2d941b-cdb0-40bb-9136-571d360a03b8)
+
 
 ```r fig.width=10, fig.height=24
-manh_p2 <- ggplot(data = pca_df, aes(x = position / 10^6, 
-                                    y = -log10(pvalues),
-                                    color = chr)) +
+# ggplot2 code to produce plot
+manh_p2 <- ggplot(data = pca_df, 
+                  aes(x = position / 10^6, 
+                      y = -log10(pvalues),
+                      color = chr)) +
   facet_wrap(~chr, scales = "free", ncol=1, strip.position = "top") +
   geom_point(alpha = 1, size = 0.8) +
   geom_abline(intercept = -log10(sort(padj)[length(outliers)]), 
@@ -207,7 +219,10 @@ manh_p2 <- ggplot(data = pca_df, aes(x = position / 10^6,
 manh_p2 + 
     theme(plot.background = element_rect(fill = "white", color = "white"))
 
+# save plot
 ggsave(filename = "Qrob_pcadapt-p-values-by-chr2.pdf",
        path = "../results/figs", dpi=300,
        width = 10, height = 24)
 ```
+
+![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/bcf4373b-833f-42a6-8026-7dd667308178)
