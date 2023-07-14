@@ -1,5 +1,9 @@
 # Detecting outliers with PCAdapt
 
+This analysis will be carried out in R.
+
+We will create an RMarkdown document, which allows us to create a script in a way that is easily readable by both computers and humans. Furthermore, except of the normal outputs of the script we also a receive a report with figures right next to the code used to produce them. This is similar to how Jupyter notebooks for python and other languages work.  
+
 ```r
 ---
 title: "ACORN Pool-Seq PCAdapt outlier SNPs"
