@@ -92,7 +92,7 @@ pcadapt_pre_input <- ref_freq[ ,1:nrow(chrom)]
 pcadapt_input <- read.pcadapt(pcadapt_pre_input, type = "pool")
 ```
 
-Perform pcadapt analysis
+## Initialize PCAdapt  
 PCAdapt offers a SNP thinning function, but it is not available for pooled
 data as it is impossible to calculate LD
 ```r
@@ -101,14 +101,16 @@ res <- pcadapt(pcadapt_input, K=1, min.maf = 0.05)
 summary(res)
 ```
 
+>_Hint: PCAdapt sets by default a minimum allele frequency (MAF) filter of 5%. Users can edit this filter as they deem necessary. After running the analysis, PCAdapt will produce P-values for each SNP, but will skip SNPs below MAF. Therefore the final list of P-values will contain NAs for rejected SNPs_
+
 Make a PCA plot
 ```r
 plot(res, option = "scores", pop = c("209", "220"))
 ```
-
-Investigate screeplot
-Decide how many PCA axes to use
-Hint: You can also decide based on PCA plots for axes 3,4 or more
+## Decide how many PCA axes (K) to use
+Investigate screeplot  
+From PCAdapt help: The ‘scree plot’ displays in decreasing order the percentage of variance explained by each PC. Up to a constant, it corresponds to the eigenvalues in decreasing order. The ideal pattern in a scree plot is a steep curve followed by a bend and a straight line. The eigenvalues that correspond to random variation lie on a straight line whereas the ones that correspond to population structure lie on a steep curve. We recommend to keep PCs that correspond to eigenvalues to the left of the straight line (Cattell’s rule).
+>_Hint: You can also decide based on PCA plots for axes 3,4 or more_
 ```r
 plot(res,option="screeplot")
 ```
@@ -131,22 +133,26 @@ length(outliers)
 ```r
 plot(res, option = "qqplot")
 ```
+From PCAdapt help: This plot confirms that most of the p-values follow the expected uniform distribution. However, the smallest p-values are smaller than expected confirming the presence of outliers.
 ![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/570ebfb8-e4d5-49c2-a7a2-8114c5a6689c)
-
 
 ```r
 hist(res$pvalues, xlab = "p-values", main = NULL, breaks = 50, col = "orange")
 ```
+From PCAdapt help: A histogram of p-values confirms that most of the p-values follow an uniform distribution. The excess of small p-values indicates the presence of outliers.
 ![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/77949ea7-22a9-4603-9fa9-27c80ada58e3)
+
 
 
 ```r
 plot(res, option = "stat.distribution")
 ```
+From PCAdapt help: The presence of outliers is also visible when plotting a histogram of the test statistic Dj (Mahalanobis distance)
 ![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/d3317c77-461a-4a06-9f69-0c838f0c2bc0)
 
 
-Export outliers
+
+Export outlier SNPs as a text file
 ```r
 write.csv(x = outliers,
           file = "../results/VCF/pcadapt_outliers.csv",
