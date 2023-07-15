@@ -1,4 +1,10 @@
 # File Structure
+
+> __Objectives__
+> 
+>* Understand the benefits of an automated version control system.
+>* Understand how to stay in sync with changes made in ACORN's Pool-Seq pipeline scripts.
+
 The way to organize project files was inspired by [Marwick et al. 2018](https://www.tandfonline.com/doi/full/10.1080/00031305.2017.1375986). They propose solutions for a standard and easily recognizable way for organizing the digital materials of a research project to enable other researchers to inspect, reproduce, and extend the research.
 
 ![marwick2018-2](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/f625d971-82e5-411c-842f-eda9986d55c1)
@@ -37,10 +43,7 @@ The successful execution of the scripts that ingest FASTQ files produce VCF file
 
 This is a quick summary of some of git's most useful features. It is based on the excellent guide provided by [software carpentry](https://swcarpentry.github.io/git-novice/).
 
-> __Objectives__
-> 
->* Understand the benefits of an automated version control system.
->* Understand how to stay in sync with changes made in ACORN's Pool-Seq pipeline scripts.
+
 
 Using git, a person can 
 * record  
