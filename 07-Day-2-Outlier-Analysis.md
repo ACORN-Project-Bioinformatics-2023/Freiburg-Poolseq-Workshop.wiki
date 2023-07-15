@@ -24,6 +24,9 @@ output:
 # Setup
 
 ## Palettes
+We will also add a couple of color palettes for graphics
+
+[Wong](https://www.nature.com/articles/nmeth.1618) palette is colorblind friendly 
 ```r
 cb_paired=c("#B1DF8A","#33A02C","#A6CEE3","#1F78B4","#FB9A99","#E31A1C",
             "#CAB2D6","#6A3D9A","#FDBF6F","#FF7F00","grey50","#B15928",
@@ -34,6 +37,7 @@ wong=c("#000000","#E69F00","#56B4E9","#009E73","#CC79A7","#F0E442","#006699",
 ```
 
 ## Libraries
+Here we load the R libraries we will need
 ```r
 library(poolfstat)
 library(pcadapt)
@@ -43,6 +47,7 @@ library(dplyr)
 library(stringr)
 ```
 
+create a directory to output graphics
 ```bash
 mkdir -p ../results/figs
 ```
@@ -82,7 +87,7 @@ chrom <- filtered@snp.info
 str(chrom)
 dim(chrom)
 
-# find rows of chromosome SNPS
+# find rows of chromosome SNPs
 chrom <- dplyr::filter(chrom, str_detect(Chromosome, "Qrob_Chr"))
 # filter pcadapt input file
 pcadapt_pre_input <- ref_freq[ ,1:nrow(chrom)]
@@ -116,13 +121,16 @@ for (i in 1:1)
 We want to avoid PC loadings as found below:  
 ![Alt text](image-1.png)
 
-> _Discussion point: Our data set looks quite clean in terms of LD,even though we did not remove any SNPs. Why could that be?_
+> _Discussion point: Our data set looks quite clean in terms of LD, even though we did not remove any SNPs. Why could that be?_
 >
 
-Make a PCA plot
+## Make a PCA plot
 ```r
 plot(res, option = "scores", pop = c("209", "220"))
 ```
+
+> Because we are working with only two pools, PCAdapt produces only one principal component. Therefore, we do not get a valid PCA plot.
+
 ## Decide how many PCA axes (K) to use
 Investigate screeplot  
 From PCAdapt help: The ‘scree plot’ displays in decreasing order the percentage of variance explained by each PC. Up to a constant, it corresponds to the eigenvalues in decreasing order. The ideal pattern in a scree plot is a steep curve followed by a bend and a straight line. The eigenvalues that correspond to random variation lie on a straight line whereas the ones that correspond to population structure lie on a steep curve. We recommend to keep PCs that correspond to eigenvalues to the left of the straight line (Cattell’s rule).
@@ -248,3 +256,12 @@ ggsave(filename = "Qrob_pcadapt-p-values-by-chr2.pdf",
 ```
 
 ![image](https://github.com/ACORN-Project-Bioinformatics-2023/Freiburg-Poolseq-Workshop/assets/23128777/bcf4373b-833f-42a6-8026-7dd667308178)
+
+# Filter out adaptive SNPs
+We can filter out the putatively under selection SNPs from our
+dataset and revisit population diversity and differntiation statistics.
+
+Unfortunately, code not provided at the moment :)  
+
+
+![image](https://upload.wikimedia.org/wikipedia/commons/5/5f/Under-construction5.gif)
