@@ -68,6 +68,8 @@ FastQC produces a separate report for each analyzed sample.
 When analyzing multiple samples, the number of reports to look through can become overwhelming quite fast.
 To mitigate this, we will run MultiQC which aggregates the results from all FastQC reports.
 
+![Alt text](image-4.png)
+
 ```bash
 # Create a unified report with MultiQC
 multiqc ../results -o ../results

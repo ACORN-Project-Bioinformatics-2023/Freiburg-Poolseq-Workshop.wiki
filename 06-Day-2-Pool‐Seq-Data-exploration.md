@@ -57,3 +57,17 @@ grenedalf fst \
     --log-file $OUTPUT/grenedalf_fst_log.txt \
     --allow-file-overwriting
 ```
+
+cd ../results/frequencies
+
+touch pool_sizes
+
+nano pool_sizes
+
+#input:
+20
+20
+20
+20
+
+#save file
