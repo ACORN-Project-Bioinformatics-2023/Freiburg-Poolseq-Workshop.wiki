@@ -103,6 +103,22 @@ summary(res)
 
 >_Hint: PCAdapt sets by default a minimum allele frequency (MAF) filter of 5%. Users can edit this filter as they deem necessary. After running the analysis, PCAdapt will produce P-values for each SNP, but will skip SNPs below MAF. Therefore the final list of P-values will contain NAs for rejected SNPs_
 
+To evaluate if LD might be an issue for our dataset, we will display the loadings (contributions of each SNP to the PC) and  evaluate if the loadings are clustered in a single or several genomic regions.
+```r fig.width=10, fig.height=10
+par(mfrow = c(2, 2))
+for (i in 1:1)
+  plot(res$loadings[, i], pch = 19, cex = .3, 
+       col = rgb(red=0, green=0, blue=1, alpha = 0.2),
+       ylab = paste0("Loadings PC", i))
+```
+![Alt text](image.png)
+
+We want to avoid PC loadings as found below:  
+![Alt text](image-1.png)
+
+> _Discussion point: Our data set looks quite clean in terms of LD,even though we did not remove any SNPs. Why could that be?_
+>
+
 Make a PCA plot
 ```r
 plot(res, option = "scores", pop = c("209", "220"))
