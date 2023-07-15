@@ -53,6 +53,9 @@ mkdir -p ../results/figs
 ```
 
 ## Load data
+> _Note: PCAdapt supports importing bed files. However bed files 
+> are NOT appropriate for Pool-Seq data as software such as plink 
+> treat pools as individuals_
 ```r
 pool209220 <- vcf2pooldata(vcf.file = "../results/VCF/Qrob_total_filter2.snp.vcf",
                            poolnames = c("209", "220"),
