@@ -169,7 +169,7 @@ poolseq_tools is hosted on the online repository Dockerhub at [https://hub.docke
 
 Currently, version 0.1.17 is the latest. Use it at BOKU's server by typing:
 ```bash
-singularity build poolseq_tools.sif docker://docker://nikostourvas/poolseq_tools:0.1.17
+singularity build poolseq_tools.sif docker://nikostourvas/poolseq_tools:0.1.17
 ```
 
 ```bash
