@@ -173,7 +173,7 @@ singularity build poolseq_tools.sif docker://nikostourvas/poolseq_tools:0.1.17
 ```
 
 ```bash
-singularity shell --bind /home/geneticsShare:/mnt poolseq_tools.sif
+singularity shell --bind /home/geneticsShare/ngs_training:/mnt poolseq_tools.sif
 ```
 Expected output
 
@@ -181,7 +181,7 @@ Expected output
 
 Alternatively, if the singularity container is already present in "/home/geneticsShare/container_images/poolseq_tools_0.1.x.sif", you can simply type (change version number if necessary):
 ```bash
-singularity shell --bind /home/geneticsShare:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
+singularity shell --bind /home/geneticsShare/ngs_training:/mnt /home/geneticsShare/container_images/poolseq_tools_0.1.17.sif
 ```
 
 The "--bind" option allows us to have access to the geneticsShare folder and is required in order to successfully run the pipeline.
