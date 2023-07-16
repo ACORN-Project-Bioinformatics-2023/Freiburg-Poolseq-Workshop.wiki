@@ -1,5 +1,9 @@
 # Detecting outliers with PCAdapt
 
+**Objectives**
+> Learn how to use PCAdapt to detect outlier SNPs
+>
+
 This analysis will be carried out in R.
 
 We will create an RMarkdown document, which allows us to create a script in a way that is easily readable by both computers and humans. Furthermore, except of the normal outputs of the script we also a receive a report with figures right next to the code used to produce them. This is similar to how Jupyter notebooks for python and other languages work.  
@@ -266,7 +270,7 @@ ggsave(filename = "Qrob_pcadapt-p-values-by-chr2.pdf",
 
 # Filter out adaptive SNPs
 We can filter out the putatively under selection SNPs from our
-dataset and revisit population diversity and differntiation statistics.
+dataset and revisit population diversity and differntiation statistics or make a Maximum Likelihood dendrogram with [TREEMIX]().
 
 Unfortunately, code not provided at the moment :)  
 

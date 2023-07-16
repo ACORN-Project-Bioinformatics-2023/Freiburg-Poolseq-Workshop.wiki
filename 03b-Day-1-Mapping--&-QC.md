@@ -1,6 +1,7 @@
 > **Objectives**  
 > * Understand the basics of mapping to a reference genome  
-> * Understand how to assess mapping quality
+> * Understand how to assess mapping quality  
+> * Learn how to visualize an alignment
 
 # Map reads to reference genome
 

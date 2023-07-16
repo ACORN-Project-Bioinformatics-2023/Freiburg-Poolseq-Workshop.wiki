@@ -1,5 +1,9 @@
 # Call Variants
 
+**Objectives**
+> * Undestand the basics of variant calling for SNPs & INDELS
+> * Gain a deeper understaning of how to speed up software processes
+> 
 Here we will use again the trick we learnt in the previous tutorial on how to split our work into multiple CPU cores. Specifically we will call variants in each chromosome (and scaffold) in parallel.
 
 ```bash
