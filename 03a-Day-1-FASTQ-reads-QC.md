@@ -14,11 +14,19 @@ singularity shell --bind /home/geneticsShare/ngs_training:/mnt /home/geneticsSha
 
 >Singularity\>
 
+Go to the working directory
+```bash
+cd
+```
+
+```bash
+cd ngs_training/acorn_poolseq_pipeline
+```
 Paste the following in your terminal:
 ```bash
 # Check FASTQ file integrity
 # Generate a hash for each file
-md5sum /mnt/data/untrimmed_fastq/*.fastq.gz >  ../results/hashList.txt
+md5sum /mnt/data/untrimmed_fastq/*.fastq.gz > ../results/hashList.txt
 ```
 
 The MD5 hash functions as a compact digital fingerprint of a file. As with all such hashing algorithms, there is theoretically an unlimited number of files that will have any given MD5 hash. However, it is very unlikely that any two non-identical files in the real world will have the same MD5 hash.
