@@ -18,7 +18,7 @@ Paste the following in your terminal:
 ```bash
 # Check FASTQ file integrity
 # Generate a hash for each file
-md5sum /mnt/data/untrimmed_fastq/*.fastq.gz >  /mnt/data/untrimmed_fastq/hashList.txt
+md5sum /mnt/data/untrimmed_fastq/*.fastq.gz >  ../results/hashList.txt
 ```
 
 The MD5 hash functions as a compact digital fingerprint of a file. As with all such hashing algorithms, there is theoretically an unlimited number of files that will have any given MD5 hash. However, it is very unlikely that any two non-identical files in the real world will have the same MD5 hash.
@@ -27,7 +27,7 @@ md5sum is used to verify the integrity of files, as virtually any change to a fi
 
 Now let's have a look at our produced file:
 ```bash
-cat /mnt/data/untrimmed_fastq/hashList.txt
+cat ../results/hashList.txt
 ```
 
 > 7b3697d8377f17b3e57d7a3c64652add  /mnt/data/untrimmed_fastq/54977_ID1593_8-209-Tube_S1_L001_R1_001.fastq.gz
