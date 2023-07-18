@@ -93,6 +93,9 @@ grenedalf fst \
 ```
 
 Have a look at the output file which should be called 'fst.csv'  
+```bash
+head ../results/frequencies/fst.csv
+```
 
 ## Calculate diversity statistics
 
@@ -118,11 +121,7 @@ grenedalf simulate \
 ```
 ## Calculate pairwise whole genome F<sub>ST</sub>
 
-```bash
-bash grenedalf_fst.genome.sh
-```
-
-We also need to create a file for pool sizes
+Firstly, we need to create a file for pool sizes
 ```bash
 cd ../results/frequencies
 ```
@@ -145,6 +144,10 @@ Therefore our file should look like this:
 Save the file by typing:  
 Control + X and then Y
 
+Run the script
+```bash
+bash grenedalf_fst.genome.sh
+```
 
 grenedalf_fst_genome.sh (for reference - DO NOT RUN)
 ```bash
