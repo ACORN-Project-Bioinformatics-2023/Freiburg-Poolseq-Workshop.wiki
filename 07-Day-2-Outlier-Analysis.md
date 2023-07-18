@@ -8,6 +8,12 @@ This analysis will be carried out in R.
 
 We will create an RMarkdown document, which allows us to create a script in a way that is easily readable by both computers and humans. Furthermore, except of the normal outputs of the script we also a receive a report with figures right next to the code used to produce them. This is similar to how Jupyter notebooks for python and other languages work.  
 
+Let's run the script and we are goint to discuss it later
+```bash
+Rscript -e "rmarkdown::render('outlier_detection.Rmd')"
+```
+
+Now let's discuss our script while it is running!
 At the start of each RMarkdown document we add metadata
 ```r
 ---
