@@ -19,6 +19,10 @@ Go to the working directory
 cd
 ```
 
+```
+
+```
+
 ```bash
 cd ngs_training/acorn_poolseq_pipeline
 ```

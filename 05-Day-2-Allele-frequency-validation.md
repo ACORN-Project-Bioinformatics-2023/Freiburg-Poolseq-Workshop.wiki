@@ -158,15 +158,25 @@ VCFs are flexible, but not infinitely so. Whenever you are after information tha
 
 # Reviewing a script
 
-We are now going to run through a script that takes information from a VCF file in two ways: 1) by extracting it directly from a vcf and then processes it further in a simple table format and 2) by running a tool and processing its output. The script is available on the ACORN github homepage. Make sure that you are in the directory in which you placed the example VCFs and retrieve the file **_Placeholder.sh_** as well as the supporting R-script **_PLACEHOLDER** from the repository. Make sure that they are in the same directory.
- 
+We are now going to run through a script that takes information from a VCF file in two ways: 1) by extracting it directly from a vcf and then processes it further in a simple table format and 2) by running a tool and processing its output. The script is available on the ACORN github homepage. Make sure that you are in the directory in which you placed the example VCFs and retrieve the file **_AlleleFreqRegression_MainScript.sh_** as well as the supporting R-script **_AlleleFreqRegression_MainScript.R_** from the repository. Make sure that they are in the same directory.
+
 ```bash
-Git GETTING STUFF FROM GITHUB PLACEHOLDER
+cd
+```
+
+```bash
+cd ngs_training/acorn_poolseq_pipeline
+```
+
+```bash
+git pull
 ```
 
 Go ahead and open the bash script using less. Take some time to read through the script. For now, we can simply discuss it.
 
 ```bash
-less PLACEHOLDER.SH
+less AlleleFreqRegression_MainScript.sh
 ```
+
+
 

@@ -65,7 +65,7 @@ mkdir -p ../results/figs
 > are NOT appropriate for Pool-Seq data as software such as plink 
 > treat pools as individuals_
 ```r
-pool209220 <- vcf2pooldata(vcf.file = "../results/VCF/Qrob_total_filter2.snp.vcf",
+pool209220 <- vcf2pooldata(vcf.file = "/mnt/results/VCF/Qrob_total_filter2.snp.vcf",
                            poolnames = c("209", "220"),
                            poolsizes = c(44, 47))
 ```
@@ -77,7 +77,7 @@ unique(pool209220@snp.info$Chromosome)
 
 Filter for coverage (not necessary)
 ```r
-filtered <- vcf2pooldata(vcf.file ="../results/VCF/Qrob_total_filter2.snp.vcf",
+filtered <- vcf2pooldata(vcf.file ="/mnt/results/VCF/Qrob_total_filter2.snp.vcf",
                          poolnames = c("209", "220"),
                          poolsizes = c(44, 47),
                          min.cov.per.pool = 45,
