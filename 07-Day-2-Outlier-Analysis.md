@@ -22,6 +22,11 @@ cd ngs_training/acorn_poolseq_pipeline
 Rscript -e "rmarkdown::render('outlier_detection.Rmd')"
 ```
 
+Once we are done we can download the report by typing:
+```bash
+scp <username>@141.244.67.203:~/ngs_training/acorn_poolseq_pipelin/outlier_detection.html .
+```
+
 Now let's discuss our script while it is running!
 At the start of each RMarkdown document we add metadata
 ```r
