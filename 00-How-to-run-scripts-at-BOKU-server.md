@@ -4,6 +4,11 @@
    screen
    ```
 
+   You could also give a name to your virtual terminal so that it is easier to locate it like this:
+
+   ```
+   screen -S mysession
+   ```
 
 2. Use the poolseq_tools container to have access to the required software.
    ```
@@ -23,6 +28,12 @@
    Login to the server and then type
    ```
    screen -r
+   ```
+
+   or 
+
+   ```
+   screen -r mysession
    ```
 
 6. If the script has finished and you no longer need the virtual terminal you can close it by typing:
